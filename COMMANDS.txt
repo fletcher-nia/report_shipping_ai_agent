@@ -1,0 +1,87 @@
+================================================================================
+  NIA HEALTH AUTOMATION - MANAGEMENT COMMANDS
+================================================================================
+
+SCHEDULE: Runs daily at 4:00 PM (when Mac is awake and unlocked)
+
+--------------------------------------------------------------------------------
+  TURN OFF (Disable)
+--------------------------------------------------------------------------------
+
+  launchctl unload ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+
+--------------------------------------------------------------------------------
+  TURN ON (Enable)
+--------------------------------------------------------------------------------
+
+  launchctl load ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+
+--------------------------------------------------------------------------------
+  CHECK STATUS
+--------------------------------------------------------------------------------
+
+  launchctl list | grep nia
+
+  # Output shows: -  0  com.user.niahealth-automation
+  # The "-" means not currently running, "0" is last exit code
+
+--------------------------------------------------------------------------------
+  TEST RUN MANUALLY
+--------------------------------------------------------------------------------
+
+  cd ~/nia-health-automation && python3 nia_health_automation.py
+
+  # Dry run (no actions, just shows steps):
+  python3 ~/nia-health-automation/nia_health_automation.py --dry-run
+
+  # Interactive mode (pause between steps):
+  python3 ~/nia-health-automation/nia_health_automation.py --interactive
+
+--------------------------------------------------------------------------------
+  VIEW LOGS
+--------------------------------------------------------------------------------
+
+  # Watch live output:
+  tail -f ~/nia-health-automation/logs/automation.log
+
+  # View errors:
+  cat ~/nia-health-automation/logs/automation-error.log
+
+  # Clear logs:
+  rm ~/nia-health-automation/logs/*.log
+
+--------------------------------------------------------------------------------
+  PERMANENTLY REMOVE
+--------------------------------------------------------------------------------
+
+  launchctl unload ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+  rm ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+
+--------------------------------------------------------------------------------
+  WAKE SCHEDULE (Optional)
+--------------------------------------------------------------------------------
+
+  # Set Mac to wake at 3:55 PM daily (5 min before script):
+  sudo pmset repeat wakeorpoweron MTWRFSU 15:55:00
+
+  # Cancel wake schedule:
+  sudo pmset repeat cancel
+
+  # View current wake schedule:
+  pmset -g sched
+
+--------------------------------------------------------------------------------
+  CHANGE SCHEDULE TIME
+--------------------------------------------------------------------------------
+
+  1. Edit: ~/nia-health-automation/com.user.niahealth-automation.plist
+     - Change <integer>16</integer> to desired hour (24-hour format)
+     - 16 = 4 PM, 17 = 5 PM, 9 = 9 AM, etc.
+
+  2. Reload:
+     launchctl unload ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+     cp ~/nia-health-automation/com.user.niahealth-automation.plist ~/Library/LaunchAgents/
+     launchctl load ~/Library/LaunchAgents/com.user.niahealth-automation.plist
+
+================================================================================
+
